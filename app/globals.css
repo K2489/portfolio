@@ -1,0 +1,6 @@
+@import "tailwindcss";
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  color: #f1f0ff;
+  background: #12102a radial-gradient(60rem 30rem at 80% -5%, #3b2f8f, transparent 70%) no-repeat;
+}
