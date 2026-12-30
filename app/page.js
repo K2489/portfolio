@@ -133,7 +133,7 @@ export default function Home() {
       <nav className="nav-shell">
         <a href="#top" className="brand-mark">KP<span>.</span></a>
         <div className="nav-links">{nav.map((n) => <a key={n} href={`#${n.toLowerCase()}`}>{n}</a>)}</div>
-        <a className="nav-cta" href="https://mail.google.com/mail/?view=cm&fs=1&to=kiran.kd2489@gmail.com">Let&apos;s talk <span>↗</span></a>
+        <a className="nav-cta" href="https://mail.google.com/mail/?view=cm&fs=1&to=kiran.kd2489@gmail.com">Let&apos;s talk <span>↗︎</span></a>
       </nav>
 
       <main id="top">
@@ -144,8 +144,8 @@ export default function Home() {
             <h1 className="hero-title"><span>KIRAN</span><span className="outline-word">PATIL</span></h1>
             <p className="hero-description">Computer Science Engineer with a foundation in full-stack development, SAP S/4HANA Extended Warehouse Management, and computer vision research.</p>
             <div className="hero-actions">
-              <MagneticLink href="#projects" className="button button-primary">Explore my work <span>↘</span></MagneticLink>
-              <MagneticLink href="/resume.pdf" className="button button-ghost" >View resume <span>↗</span></MagneticLink>
+              <MagneticLink href="#projects" className="button button-primary">Explore my work <span>↘︎</span></MagneticLink>
+              <MagneticLink href="/resume.pdf" className="button button-ghost" >View resume <span>↗︎</span></MagneticLink>
             </div>
             <div className="hero-meta"><span>BASED IN KARNATAKA, INDIA</span><span>SCROLL TO EXPLORE ↓</span></div>
           </motion.div>
@@ -199,8 +199,8 @@ export default function Home() {
             <div className="eyebrow"><span>05</span><i /> OPEN TO MEANINGFUL OPPORTUNITIES</div>
             <h2>Have a project<br/>in <em>mind?</em></h2>
             <p>I&apos;m always interested in connecting with people, exploring ideas and discussing opportunities in technology.</p>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kiran.kd2489@gmail.com" target="_blank" rel="noreferrer" className="button button-ghost contact-cta">Let&apos;s work together <span>↗</span></a>
-            <div className="contact-bottom"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=kiran.kd2489@gmail.com" target="_blank" rel="noreferrer">✉ kiran.kd2489@gmail.com</a><a href="https://www.linkedin.com/in/kiran-patil-a95b18254" target="_blank" rel="noreferrer"><b>in</b> LinkedIn ↗</a><span>📍 Karnataka, India</span></div>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kiran.kd2489@gmail.com" target="_blank" rel="noreferrer" className="button button-ghost contact-cta">Let&apos;s work together <span>↗︎</span></a>
+            <div className="contact-bottom"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=kiran.kd2489@gmail.com" target="_blank" rel="noreferrer">✉ kiran.kd2489@gmail.com</a><a href="https://www.linkedin.com/in/kiran-patil-a95b18254" target="_blank" rel="noreferrer"><b>in</b> LinkedIn ↗︎</a><span>📍 Karnataka, India</span></div>
           </div>
         </section>
 
