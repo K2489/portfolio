@@ -117,7 +117,7 @@ export default function Home() {
           <motion.div className="hero-copy" style={{ y: heroY }}>
             <motion.div className="availability" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}><span className="pulse-dot" /> DEVELOPER · SAP EWM · COMPUTER SCIENCE</motion.div>
             <motion.p className="hero-intro" initial="hidden" animate="show" variants={fadeUp}>Hello, I&apos;m Kiran Patil.</motion.p>
-            <h1 className="hero-title"><span>Building</span><span className="outline-word">digital</span><span>possibilities<span className="lime-dot">.</span></span></h1>
+           <h1 className="hero-title"><span>KIRAN</span><span className="outline-word">PATIL</span></h1>
             <p className="hero-description">Computer Science Engineer with a foundation in full-stack development, SAP S/4HANA Extended Warehouse Management, and computer vision research.</p>
             <div className="hero-actions">
               <MagneticLink href="#projects" className="button button-primary">Explore my work <span>↘</span></MagneticLink>
