@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, MotionConfig, useScroll, useSpring, useTransform } from "framer-motion";
 
 const nav = ["About", "Skills", "Projects", "Journey", "Contact"];
@@ -63,6 +63,17 @@ const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
+const svg = (d) => <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
+
+const tickerItems = [
+  ["JAVA", <i key="j" className="devicon-java-plain colored" />],
+  ["PYTHON", <i key="p" className="devicon-python-plain colored" />],
+  ["SAP S/4HANA EWM", svg("M3 21V9l9-6 9 6v12M7 21v-8h10v8M7 17h10")],
+  ["FULL STACK", svg("M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5M3 17l9 5 9-5")],
+  ["COMPUTER VISION", svg("M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z")],
+  ["DATA & ANALYTICS", svg("M4 20V10M10 20V4M16 20v-7M22 20H2")],
+];
+
 function SectionHeading({ eyebrow, title, index }) {
   return (
     <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} className="section-heading">
@@ -80,13 +91,11 @@ function SkillLogo({ name, mark, detail, index }) {
     HTML5: "devicon-html5-plain colored",
     CSS3: "devicon-css3-plain colored",
     SQL: "devicon-mysql-plain colored",
-    "SAP EWM": "devicon-sap-original colored",
   };
   return (
     <motion.div className="skill-card" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ delay: (index % 5) * 0.055, duration: 0.5 }} whileHover={{ y: -7, scale: 1.015 }}>
-      <div className={`skill-mark mark-${mark.toLowerCase().replace(/[^a-z]/g, "")}`}>{logoClasses[name] ? <i className={logoClasses[name]} aria-label={`${name} logo`}>{mark}</i> : mark}</div>
+      <div className={`skill-mark mark-${mark.toLowerCase().replace(/[^a-z]/g, "")}`}>{logoClasses[name] ? <i className={logoClasses[name]} aria-label={`${name} logo`} /> : mark}</div>
       <div><h3>{name}</h3><p>{detail}</p></div>
-      <span className="skill-arrow">↗</span>
     </motion.div>
   );
 }
@@ -96,6 +105,21 @@ function MagneticLink({ href, children, className = "" }) {
 }
 
 export default function Home() {
+  useEffect(() => {
+    const items = document.querySelectorAll(".section-heading, .about-lead p, .about-facts > div, .about-note, .skill-group-title, .project-card, .contact-inner > *");
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("in");
+      observer.unobserve(entry.target);
+    }), { threshold: 0.12 });
+    items.forEach((el, i) => {
+      el.classList.add("reveal");
+      el.style.transitionDelay = `${(i % 4) * 90}ms`;
+      observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
   const [activeYear, setActiveYear] = useState("2023");
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
@@ -117,7 +141,7 @@ export default function Home() {
           <motion.div className="hero-copy" style={{ y: heroY }}>
             <motion.div className="availability" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}><span className="pulse-dot" /> DEVELOPER · SAP EWM · COMPUTER SCIENCE</motion.div>
             <motion.p className="hero-intro" initial="hidden" animate="show" variants={fadeUp}>Hello, I&apos;m Kiran Patil.</motion.p>
-           <h1 className="hero-title"><span>KIRAN</span><span className="outline-word">PATIL</span></h1>
+            <h1 className="hero-title"><span>KIRAN</span><span className="outline-word">PATIL</span></h1>
             <p className="hero-description">Computer Science Engineer with a foundation in full-stack development, SAP S/4HANA Extended Warehouse Management, and computer vision research.</p>
             <div className="hero-actions">
               <MagneticLink href="#projects" className="button button-primary">Explore my work <span>↘</span></MagneticLink>
@@ -133,7 +157,7 @@ export default function Home() {
           </motion.div>
         </header>
 
-        <div className="ticker" aria-label="Areas of focus"><div className="ticker-track">{Array.from({ length: 2 }).map((_, i) => <div className="ticker-group" key={i}>{["JAVA", "PYTHON", "SAP S/4HANA EWM", "FULL STACK", "COMPUTER VISION", "DATA & ANALYTICS"].map((x) => <span key={x}>{x}<i>✳</i></span>)}</div>)}</div></div>
+        <div className="ticker" aria-label="Areas of focus"><div className="ticker-track">{Array.from({ length: 2 }).map((_, i) => <div className="ticker-group" key={i}>{tickerItems.map(([x, logo]) => <span key={x}><b aria-hidden="true">{logo}</b>{x}</span>)}</div>)}</div></div>
 
         <section id="about" className="section wrap about-section">
           <SectionHeading index="01" eyebrow="A LITTLE INTRODUCTION" title={<>Curiosity is my<br/><em>starting point.</em></>} />
@@ -175,13 +199,13 @@ export default function Home() {
             <div className="eyebrow"><span>05</span><i /> OPEN TO MEANINGFUL OPPORTUNITIES</div>
             <h2>Have a project<br/>in <em>mind?</em></h2>
             <p>I&apos;m always interested in connecting with people, exploring ideas and discussing opportunities in technology.</p>
-            <MagneticLink href="mailto:kiran.kd2489@gmail.com" className="contact-email">Let&apos;s work together <span>↗</span></MagneticLink>
-            <div className="contact-bottom"><a href="mailto:kiran.kd2489@gmail.com">KIRAN.KD2489@GMAIL.COM</a><a href="https://www.linkedin.com/in/kiran-patil-a95b18254" target="_blank" rel="noreferrer">LINKEDIN ↗</a><span>KARNATAKA, INDIA</span></div>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kiran.kd2489@gmail.com" target="_blank" rel="noreferrer" className="button button-ghost contact-cta">Let&apos;s work together <span>↗</span></a>
+            <div className="contact-bottom"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=kiran.kd2489@gmail.com" target="_blank" rel="noreferrer">✉ kiran.kd2489@gmail.com</a><a href="https://www.linkedin.com/in/kiran-patil-a95b18254" target="_blank" rel="noreferrer"><b>in</b> LinkedIn ↗</a><span>📍 Karnataka, India</span></div>
           </div>
         </section>
 
         <footer className="signature-footer">
-          <div className="wrap"><div className="footer-top"><span>THANK YOU FOR SCROLLING</span><a href="#top">BACK TO TOP ↑</a></div><motion.div className="signature-name" initial={{ opacity: 0, y: 80 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}>KIRAN PATIL<span>.</span></motion.div><div className="footer-bottom"><span>© 2026 KIRAN PATIL</span><span>DESIGNED WITH CURIOSITY · BUILT WITH PURPOSE</span><a href="#top">↑</a></div></div>
+          <div className="wrap"><div className="footer-top"><span>THANK YOU FOR SCROLLING</span><a href="#top">BACK TO TOP ↑</a></div><motion.div className="signature-name" initial={{ opacity: 0, y: 80 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }} role="img" aria-label="Kiran Patil">{[..."KIRAN PATIL"].map((c, i) => <span key={i} aria-hidden="true" style={{ animationDelay: `${i * 0.12}s` }}>{c === " " ? "\u00a0" : c}</span>)}</motion.div><div className="footer-bottom"><span>© 2026 KIRAN PATIL</span><span>DESIGNED WITH CURIOSITY · BUILT WITH PURPOSE</span><a href="#top">↑</a></div></div>
         </footer>
       </main>
     </MotionConfig>

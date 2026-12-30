@@ -44,3 +44,61 @@ button { font:inherit; }
 @media (max-width:650px) { .wrap{width:calc(100% - 36px)}.nav-shell{top:7px;margin-top:7px;padding:8px 10px}.nav-links{gap:6px}.nav-links a{font-size:9px;padding:7px 9px;letter-spacing:.2px}.nav-cta{font-size:10px;padding:7px 10px}.hero{display:flex;flex-direction:column;align-items:stretch;padding-top:75px;padding-bottom:65px;gap:35px}.hero-title{font-size:clamp(55px,14vw,83px)}.hero-art{height:310px;width:min(100%,390px);align-self:center}.hero-meta{margin-top:38px}.section{padding-top:85px;padding-bottom:80px}.section-heading{margin-bottom:35px}.about-grid{grid-template-columns:1fr;gap:35px}.about-lead p{font-size:16px}.about-note{margin-top:40px;gap:15px;flex-wrap:wrap}.about-note p{font-size:16px}.skill-grid{grid-template-columns:1fr 1fr}.skill-card{padding:12px;gap:9px;min-height:80px}.skill-mark{width:34px;height:34px;flex-basis:34px;font-size:9px}.skill-card p{font-size:9px}.project-card{grid-template-columns:25px 1fr;padding:18px;gap:10px}.project-visual{grid-column:2;min-height:145px}.project-content h3{font-size:23px}.journey-layout{grid-template-columns:60px 1fr;gap:18px}.year-button{font-size:16px}.timeline{padding-left:19px}.timeline-item{grid-template-columns:1fr;gap:7px}.timeline-marker{left:-25px}.timeline-year{padding-top:0}.timeline-card{padding:17px}.timeline-card h3{font-size:16px}.contact-inner{padding-top:75px}.contact-bottom{margin-top:55px}.signature-name{font-size:13vw;letter-spacing:-.09em}.footer-top,.footer-bottom{font-size:8px;letter-spacing:.8px}.footer-bottom{flex-wrap:wrap} }
 @media (max-width:390px) { .skill-grid{grid-template-columns:1fr}.hero-title{font-size:53px}.nav-links{gap:5px}.nav-links a{font-size:8px;padding:6px 7px}.nav-cta{padding:7px}.availability{font-size:8px;letter-spacing:1px} }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
+
+/* fit fixes */
+html,body{overflow-x:clip}
+.skill-mark{overflow:hidden}
+.skill-card>div:nth-child(2){min-width:0}
+.skill-card h3,.skill-card p{overflow-wrap:anywhere}
+@media (max-width:650px){.skill-arrow{display:none}}
+@media (max-width:480px){.skill-grid{grid-template-columns:1fr}.nav-shell{flex-wrap:wrap;justify-content:space-between;row-gap:6px}.nav-links{order:3;width:100%;justify-content:space-between}}
+
+/* motion and highlight boxes */
+.about-facts{gap:14px}
+.about-facts>div{border:1px solid rgba(199,255,92,.28);border-radius:20px;padding:18px;background:linear-gradient(140deg,rgba(199,255,92,.09),rgba(255,255,255,.02));min-width:0}
+.about-facts span{color:var(--lime)}
+.reveal{opacity:0;translate:0 40px;filter:blur(6px);transition:opacity .8s,translate .8s cubic-bezier(.22,1,.36,1),filter .8s,scale .3s,box-shadow .3s}
+.reveal.in{opacity:1;translate:0 0;filter:none}
+.about-facts>div:hover,.project-card:hover,.timeline-card:hover{scale:1.02;box-shadow:0 14px 40px rgba(199,255,92,.14)}
+.timeline-card,.skill-card,.project-card,.about-note{border-radius:18px}
+.timeline-card{transition:scale .3s,box-shadow .3s}
+.section-heading em,.outline-word{animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 14px rgba(199,255,92,.55))}}
+.hero-art{animation:float 6s ease-in-out infinite alternate}
+@keyframes float{to{translate:0 -16px}}
+.skill-mark{animation:float-small 2.4s ease-in-out infinite alternate}
+@keyframes float-small{to{translate:0 -4px}}
+.note-star{display:inline-block;animation:spin 8s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.button{position:relative;overflow:hidden}
+.button::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);translate:-110% 0;animation:shine 3.5s infinite;pointer-events:none}
+@keyframes shine{60%,100%{translate:110% 0}}
+.skill-group-title i{transform-origin:left;scale:0 1;transition:scale 1s .2s}
+.skill-group-title.in i{scale:1 1}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;translate:none;filter:none}}
+
+/* skill strip logos */
+.ticker-group{gap:16px;padding-right:16px}
+.ticker-group span{display:flex;align-items:center;gap:11px;padding:8px 20px 8px 8px;border:1px solid rgba(199,255,92,.28);border-radius:99px;background:linear-gradient(120deg,rgba(199,255,92,.1),rgba(255,255,255,.02));color:var(--text)}
+.ticker-group span b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#f4f2ed;color:#14121f}
+.ticker-group span b i{margin:0;font-size:24px}
+
+/* hero buttons */
+.button-primary{border-radius:99px;animation:pulse-ring 1.8s infinite}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(199,255,92,.6)}100%{box-shadow:0 0 0 16px rgba(199,255,92,0)}}
+.button-primary span{animation:nudge-down .8s ease-in-out infinite alternate}
+@keyframes nudge-down{to{translate:3px 4px}}
+@property --angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+.button-ghost{border:2px solid transparent;border-radius:99px;background:linear-gradient(#0d0d17,#0d0d17) padding-box,conic-gradient(from var(--angle),#c7ff5c,#8b6cff,#5cd6ff,#c7ff5c) border-box;animation:border-spin 3s linear infinite}
+@keyframes border-spin{to{--angle:360deg}}
+.button-ghost::after{display:none}
+.button-ghost span{animation:nudge-up .8s ease-in-out infinite alternate}
+@keyframes nudge-up{to{translate:4px -4px}}
+/* contact highlights */
+.contact-bottom{font-size:13px;letter-spacing:.3px;justify-content:flex-start;gap:14px}
+.contact-bottom>*{padding:12px 20px;border:1px solid rgba(199,255,92,.35);border-radius:99px;background:rgba(199,255,92,.08);color:#f4f2ed;overflow-wrap:anywhere;transition:translate .3s,box-shadow .3s}
+.contact-bottom>*:hover{translate:0 -4px;box-shadow:0 10px 30px rgba(199,255,92,.2)}
+/* footer name */
+.signature-name{font-family:"Unbounded",sans-serif;font-weight:900;letter-spacing:-.02em;font-size:clamp(28px,8.6vw,112px);line-height:1.3;text-align:center}
+.signature-name span{display:inline-block;background:linear-gradient(180deg,#f4f2ed 30%,#c7ff5c);-webkit-background-clip:text;background-clip:text;color:transparent;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{translate:0 0}30%{translate:0 -14px}}
